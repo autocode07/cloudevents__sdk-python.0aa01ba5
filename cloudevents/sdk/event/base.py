@@ -80,6 +80,7 @@ class EventGetterSetter(object):
 
     @id.setter
     def id(self, value: str):
+        """TODO: Implement this function"""
         self.SetEventID(value)
 
     # ce-time
