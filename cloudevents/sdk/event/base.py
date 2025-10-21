@@ -135,7 +135,8 @@ class EventGetterSetter(object):
     def extensions(self) -> dict:
         return self.Extensions()
 
-    def SetExtensions(self, extensions: dict) -> object:
+    def SetExtensions(self, extensions: dict) ->object:
+        """TODO: Implement this function"""
         raise Exception("not implemented")
 
     @extensions.setter
