@@ -98,7 +98,8 @@ class EventGetterSetter(object):
         self.SetEventTime(value)
 
     # ce-schema
-    def SchemaURL(self) -> str:
+    def SchemaURL(self) ->str:
+        """TODO: Implement this function"""
         raise Exception("not implemented")
 
     @property
