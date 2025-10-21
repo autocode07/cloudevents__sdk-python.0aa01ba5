@@ -51,9 +51,8 @@ class EventClass:
     Supports both binary and structured mode CloudEvents
     """
 
-    def __init__(
-        self, attributes: typing.Dict[str, str], data: typing.Any = None
-    ):
+    def __init__(self, attributes: typing.Dict[str, str], data: typing.Any=None
+        ):
         """
         Event Constructor
         :param attributes: a dict with HTTP headers
@@ -68,31 +67,9 @@ class EventClass:
         :param data: The payload of the event, as a python object
         :type data: typing.Any
         """
-        self._attributes = {k.lower(): v for k, v in attributes.items()}
+        self._attributes = attributes.copy() if attributes else {}
         self.data = data
-        if "specversion" not in self._attributes:
-            self._attributes["specversion"] = "1.0"
-        if "id" not in self._attributes:
-            self._attributes["id"] = str(uuid.uuid4())
-        if "time" not in self._attributes:
-            self._attributes["time"] = datetime.datetime.now(
-                datetime.timezone.utc
-            ).isoformat()
 
-        if self._attributes["specversion"] not in _required_by_version:
-            raise ValueError(
-                f"Invalid specversion: {self._attributes['specversion']}"
-            )
-        # There is no good way to default 'source' and 'type', so this
-        # checks for those (or any new required attributes).
-        required_set = _required_by_version[self._attributes["specversion"]]
-        if not required_set <= self._attributes.keys():
-            raise ValueError(
-                f"Missing required keys: {required_set - attributes.keys()}"
-            )
-
-    # Data access is handled via `.data` member
-    # Attribute access is managed via Mapping type
     def __getitem__(self, key):
         return self._attributes[key]
 
